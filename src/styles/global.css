@@ -6,9 +6,9 @@
 }
 
 html {
+  font-size: var(--root-font-size);
   scroll-behavior: smooth;
-  /* Gentle snap: each section settles into place without trapping tall ones */
-  scroll-snap-type: y proximity;
+  /* Anchor jumps and section snaps (useSectionSnap) land below the nav */
   scroll-padding-top: var(--nav-height);
   /* Decorative circles may poke past the edge; never scroll sideways */
   overflow-x: clip;
@@ -19,7 +19,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.55;
   font-weight: 400;
   text-wrap: pretty;

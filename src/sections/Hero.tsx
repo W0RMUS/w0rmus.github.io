@@ -45,7 +45,7 @@ export function Hero() {
           <img
             src={portrait}
             srcSet={`${portraitSmall} 340w, ${portrait} 680w`}
-            sizes="(max-width: 400px) 90vw, 340px"
+            sizes="(max-width: 719px) 140px, 440px"
             width="340"
             height="340"
             alt={profile.portraitAlt}

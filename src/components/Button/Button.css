@@ -7,7 +7,7 @@
   text-decoration: none;
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.2;
   color: var(--color-text);
   background: transparent;
@@ -68,7 +68,7 @@
 /* Sizes used on the homepage */
 .btn-lg {
   padding: 12px 22px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .btn-md {

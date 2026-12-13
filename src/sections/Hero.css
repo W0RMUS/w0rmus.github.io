@@ -3,10 +3,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(32px, 6vw, 80px);
-  padding: clamp(40px, 9vw, 112px) 0 clamp(48px, 8vw, 96px);
+  gap: clamp(32px, 6vw, 96px);
+  /* Height-based padding so the hero fits short laptop screens */
+  padding: clamp(24px, 6vh, 96px) 0;
   min-height: calc(100svh - var(--nav-height));
-  scroll-snap-align: start;
 }
 
 .hero-blob {
@@ -25,7 +25,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(16px, 3vh, 28px);
 }
 
 .hero-tags {
@@ -36,7 +36,9 @@
 
 .hero-title {
   margin: 0;
-  font-size: clamp(42px, 9.5vw, 84px);
+  /* Scales with width and height so it never pushes the buttons off a
+     short laptop screen */
+  font-size: clamp(2.5rem, 3.2vw + 3.6vh, 5.5rem);
   line-height: 1.04;
   letter-spacing: -0.01em;
 }
@@ -47,7 +49,7 @@
 
 .hero-intro {
   margin: 0;
-  font-size: clamp(17px, 2vw, 19px);
+  font-size: clamp(1.0625rem, 2vw, 1.1875rem);
   line-height: 1.6;
   max-width: 54ch;
   color: color-mix(in srgb, var(--color-text) 80%, transparent);
@@ -60,7 +62,7 @@
 }
 
 .hero-portrait {
-  flex: 0 1 340px;
+  flex: 0 1 clamp(260px, 30vw, 440px);
   min-width: 220px;
   position: relative;
   aspect-ratio: 1;
@@ -101,7 +103,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -111,4 +113,61 @@
   height: 10px;
   border-radius: 50%;
   background: var(--color-accent-2);
+}
+
+/*
+ * Phones: a small portrait and the location sit in one row above the text,
+ * so the whole hero fits on one screen instead of a photo cut by the fold.
+ */
+@media (max-width: 719px) {
+  .hero {
+    align-content: center;
+    gap: 20px;
+    padding: 20px 0 32px;
+  }
+
+  .hero-blob {
+    right: -150px;
+    top: -190px;
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-portrait {
+    order: -1;
+    flex: 1 1 100%;
+    min-width: 0;
+    aspect-ratio: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hero-portrait-photo {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: clamp(104px, 32vw, 140px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .hero-portrait-blob {
+    left: -6px;
+    bottom: -6px;
+    width: clamp(46px, 14vw, 62px);
+  }
+
+  .hero-location {
+    position: static;
+    box-shadow: none;
+  }
+
+  .hero-text {
+    gap: 16px;
+  }
+
+  .hero-intro {
+    font-size: 1rem;
+  }
 }

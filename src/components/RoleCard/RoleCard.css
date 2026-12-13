@@ -15,7 +15,7 @@
 }
 
 .role-card-years {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-accent-700);
   font-variant-numeric: tabular-nums;
@@ -25,7 +25,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -54,20 +54,20 @@
 
 .role-card-title {
   font-weight: 700;
-  font-size: clamp(22px, 2.6vw, 28px);
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
   line-height: 1.2;
 }
 
 .role-card-company {
   font-weight: 400;
-  font-size: 16px;
+  font-size: 1rem;
   letter-spacing: normal;
   color: color-mix(in srgb, var(--color-text) 72%, transparent);
 }
 
 .role-card-summary {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   max-width: 62ch;
 }
@@ -84,7 +84,7 @@
 .role-card-points li {
   display: flex;
   gap: 12px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: color-mix(in srgb, var(--color-text) 82%, transparent);
 }

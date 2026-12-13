@@ -1,16 +1,10 @@
-/* Every page section is at least one screen tall and snaps into place. */
+/* Every page section is at least one screen tall; useSectionSnap snaps to it. */
 .section {
   min-height: calc(100svh - var(--nav-height));
   padding: var(--section-padding) 0;
-  scroll-margin-top: 72px;
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.section--snap-center {
-  scroll-snap-align: center;
 }
 
 .section--top {
@@ -19,7 +13,7 @@
 
 .section-heading {
   margin: 0 0 32px;
-  font-size: clamp(30px, 5vw, 44px);
+  font-size: clamp(1.875rem, 5vw, 2.75rem);
   line-height: 1.1;
   max-width: 20ch;
 }

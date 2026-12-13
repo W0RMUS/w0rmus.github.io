@@ -5,9 +5,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 12px var(--page-gutter);
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-  backdrop-filter: blur(10px);
+  /* Fixed height so scroll-padding and section heights line up with it */
+  height: var(--nav-height);
+  padding: 0 var(--page-gutter);
+  /* Near-opaque instead of a backdrop blur: the blur repainted on every
+     scroll frame and made scrolling stutter on laptops */
+  background: color-mix(in srgb, var(--color-bg) 96%, transparent);
 }
 
 .nav-brand {
@@ -33,12 +36,12 @@
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .nav-name {
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .nav-links {
@@ -62,4 +65,11 @@
 
 .nav-cta {
   flex: none;
+}
+
+/* On phones the section links don't fit; the brand and Contact remain */
+@media (max-width: 719px) {
+  .nav-links {
+    visibility: hidden;
+  }
 }
