@@ -1,0 +1,81 @@
+/*
+ * Design tokens: the only place in the codebase with raw color values.
+ * Source: the "Organic" design system as used by the homepage design
+ * (design-reference/ds/styles.css), with the homepage's page-level overrides
+ * applied (headings use the body font, page background is neutral-100).
+ * Change a color here and every component follows.
+ */
+:root {
+  /* Base roles */
+  --color-surface: #ccc9dc;
+  --color-text: #1e1d25;
+  --color-accent: #6722cf; /* deep violet */
+  --color-accent-2: #4338ca; /* indigo */
+  --color-divider: color-mix(in srgb, #1e1d25 16%, transparent);
+
+  /* Neutral ramp (cool violet-grey) */
+  --color-neutral-100: #e3e2e8;
+  --color-neutral-200: #d4d3dc;
+  --color-neutral-300: #bebcc7;
+  --color-neutral-400: #a5a3ae;
+  --color-neutral-500: #86858f;
+  --color-neutral-600: #696771;
+  --color-neutral-700: #504e57;
+  --color-neutral-800: #3a3940;
+  --color-neutral-900: #26262b;
+
+  /* Violet accent ramp */
+  --color-accent-100: #eae6fc;
+  --color-accent-200: #dad3fb;
+  --color-accent-300: #bfb2f9;
+  --color-accent-400: #9d82f1;
+  --color-accent-500: #8356e9;
+  --color-accent-600: #5722ad;
+  --color-accent-700: #451b8c;
+  --color-accent-800: #311464;
+  --color-accent-900: #1e0d40;
+
+  /* Indigo accent ramp */
+  --color-accent-2-100: #e4e8fd;
+  --color-accent-2-200: #d0d7fb;
+  --color-accent-2-300: #afb9f8;
+  --color-accent-2-400: #838eed;
+  --color-accent-2-500: #6267e7;
+  --color-accent-2-600: #3b37ac;
+  --color-accent-2-700: #2e2c89;
+  --color-accent-2-800: #201e65;
+  --color-accent-2-900: #13143e;
+
+  /* Page background (homepage override: the design system's --color-bg is
+     #d9d7e6, the homepage uses the lighter neutral-100) */
+  --color-bg: var(--color-neutral-100);
+
+  /* Type (homepage override: headings use the body font) */
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-heading-weight: 400;
+
+  /* Spacing: 1.10x density on a 4px base */
+  --space-1: 4.4px;
+  --space-2: 8.8px;
+  --space-3: 13.2px;
+  --space-4: 17.6px;
+  --space-6: 26.4px;
+  --space-8: 35.2px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #26262b 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #26262b 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #26262b 22%, transparent);
+
+  /* Layout */
+  --nav-height: 64px;
+  --page-max-width: 1200px;
+  --page-gutter: clamp(20px, 5vw, 72px);
+  --section-padding: clamp(40px, 6vw, 72px);
+}
