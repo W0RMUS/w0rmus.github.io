@@ -33,9 +33,10 @@ src/
 public/                 files served as-is (og-image.jpg, favicon, CV PDF)
 ```
 
-The original design (source of truth for look and copy) is the
-"Software engineer homepage design" artifact on claude.ai, built on the
-"Organic" design system.
+**The code is the source of truth.** The site started from a design artifact
+on claude.ai, but that design is retired and no longer kept in sync. Make all
+changes to look and copy here, in code. Don't go back to the design or ask for
+it; if a change needs a new color or size, add a token to `tokens.css`.
 
 ## Common changes
 
