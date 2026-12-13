@@ -1,16 +1,28 @@
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Home from './pages/Home/Home';
-import NotFound from './pages/NotFound/NotFound';
+import { Footer } from './components/Footer/Footer';
+import { Nav } from './components/Nav/Nav';
+import { navItems } from './content/navigation';
+import { profile } from './content/profile';
+import { Athletics } from './sections/Athletics';
+import { Career } from './sections/Career';
+import { Contact } from './sections/Contact';
+import { Hero } from './sections/Hero';
+import { Projects } from './sections/Projects';
+import { Skills } from './sections/Skills';
+import './App.css';
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Router>
+    <>
+      <Nav name={profile.name} initials={profile.initials} items={navItems} />
+      <main id="top" className="page">
+        <Hero />
+        <Skills />
+        <Projects />
+        <Career />
+        <Athletics />
+        <Contact />
+        <Footer name={profile.name} />
+      </main>
+    </>
   );
 }
-
-export default App;

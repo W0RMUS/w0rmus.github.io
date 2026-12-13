@@ -1,0 +1,14 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0 40px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  scroll-snap-align: end;
+}
+
+.footer a {
+  text-decoration: none;
+}
