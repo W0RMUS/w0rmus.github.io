@@ -10,6 +10,8 @@ html {
   /* Gentle snap: each section settles into place without trapping tall ones */
   scroll-snap-type: y proximity;
   scroll-padding-top: var(--nav-height);
+  /* Decorative circles may poke past the edge; never scroll sideways */
+  overflow-x: clip;
 }
 
 body {

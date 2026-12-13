@@ -15,6 +15,7 @@
   align-items: center;
   gap: 10px;
   flex: none;
+  min-height: 44px;
   text-decoration: none;
   color: var(--color-text);
 }
