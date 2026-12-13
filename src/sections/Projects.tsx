@@ -5,7 +5,7 @@ import './Projects.css';
 
 export function Projects() {
   return (
-    <Section id="projects" heading={projectsHeading} align="top">
+    <Section id="projects" heading={projectsHeading}>
       <div className="projects-grid">
         {projects.map((project) => (
           <ProjectCard key={project.title} {...project} />

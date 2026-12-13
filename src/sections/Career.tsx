@@ -5,7 +5,7 @@ import { careerHeading, roles } from '../content/career';
 
 export function Career() {
   return (
-    <Section id="career" heading={careerHeading} align="top">
+    <Section id="career" heading={careerHeading}>
       <div className="stack">
         {roles.map((role) => (
           <RoleCard

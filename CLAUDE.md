@@ -53,8 +53,9 @@ The original design (source of truth for look and copy) is the
 
 ## Layout behaviour
 
-- One-pager. Each section is at least one screen tall (`Section`). Projects
-  and Career are top-aligned (`align="top"`).
+- One-pager. Each section is at least one screen tall (`Section`) and centers
+  its content vertically, so every section sits in the middle of the screen
+  after a snap. `align="top"` is available but currently unused.
 - Snapping is done by `src/hooks/useSectionSnap.ts`, not CSS scroll snap
   (CSS snaps to the nearest point, which pulls small wheel/trackpad moves back
   and feels laggy). A wheel/trackpad move that crosses a section edge becomes
