@@ -10,6 +10,7 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="hero-blob" aria-hidden="true" />
+      <div className="hero-orb" aria-hidden="true" />
       <div className="hero-text">
         <div className="hero-tags">
           {profile.tags.map((tag, i) => (
@@ -41,6 +42,7 @@ export function Hero() {
       </div>
       <div className="hero-portrait">
         <div className="hero-portrait-blob" aria-hidden="true" />
+        <div className="hero-portrait-dot" aria-hidden="true" />
         <div className="hero-portrait-photo washed">
           <img
             src={portrait}

@@ -76,6 +76,11 @@
   fill: var(--color-neutral-100);
 }
 
+/* Paused while off screen (see the component) */
+.pm-anim--paused * {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pm-flow,
   .pm-dot,

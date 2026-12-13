@@ -18,6 +18,20 @@
   border-radius: 50%;
   background: var(--color-accent-300);
   z-index: -1;
+  animation: hero-drift 26s ease-in-out infinite;
+}
+
+/* Soft indigo circle drifting in from the left edge, behind the text */
+.hero-orb {
+  position: absolute;
+  left: -150px;
+  bottom: 4%;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: var(--color-accent-2-100);
+  z-index: -1;
+  animation: hero-float 19s ease-in-out -6s infinite;
 }
 
 .hero-text {
@@ -76,6 +90,19 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-accent);
+  animation: hero-breathe 9s ease-in-out infinite;
+}
+
+/* Small indigo dot orbiting the top of the portrait */
+.hero-portrait-dot {
+  position: absolute;
+  left: 4%;
+  top: 2%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent-2-400);
+  animation: hero-float 13s ease-in-out -3s infinite;
 }
 
 .hero-portrait-photo {
@@ -116,6 +143,52 @@
 }
 
 /*
+ * Hero circles. Only transform is animated, so the browser runs these on the
+ * GPU compositor without repainting the page. Slow and small on purpose.
+ */
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-36px, 28px) scale(1.08);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(22px, -18px) scale(1.06);
+  }
+  66% {
+    transform: translate(-14px, 14px) scale(0.95);
+  }
+}
+
+@keyframes hero-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .hero-orb,
+  .hero-portrait-blob,
+  .hero-portrait-dot {
+    animation: none;
+  }
+}
+
+/*
  * Phones: a small portrait and the location sit in one row above the text,
  * so the whole hero fits on one screen instead of a photo cut by the fold.
  */
@@ -131,6 +204,11 @@
     top: -190px;
     width: 280px;
     height: 280px;
+  }
+
+  .hero-orb,
+  .hero-portrait-dot {
+    display: none;
   }
 
   .hero-portrait {

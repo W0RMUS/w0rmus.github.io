@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import './PowerMarketAnimation.css';
 
 /*
@@ -27,10 +28,24 @@ const house = 'M-8 2 L0 -6 L8 2 L8 9 L-8 9 Z';
 
 export function PowerMarketAnimation({ hubLabel }: { hubLabel: string }) {
   const paths = [...producerPaths, ...homePaths];
+  const ref = useRef<SVGSVGElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  // The stroke animations repaint every frame, so they only run on screen.
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting)
+    );
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <svg
-      className="pm-anim"
+      ref={ref}
+      className={`pm-anim${visible ? '' : ' pm-anim--paused'}`}
       viewBox="0 0 320 240"
       role="img"
       aria-label={`Animation: electricity flows from producers through ${hubLabel} to homes, while metering data flows back to ${hubLabel}`}
