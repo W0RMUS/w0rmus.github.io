@@ -1,0 +1,35 @@
+.race-track svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Lane and finish lines keep the same weight at any size */
+.race-track-line,
+.race-track-finish {
+  fill: none;
+  stroke: var(--color-bg);
+  vector-effect: non-scaling-stroke;
+}
+
+.race-track-line {
+  stroke-width: 1.5px;
+  opacity: 0.75;
+}
+
+.race-track-finish {
+  stroke-width: 3px;
+}
+
+.race-track--lilac .race-track-surface {
+  fill: var(--color-accent-300);
+}
+
+.race-track--indigo .race-track-surface {
+  fill: var(--color-accent-2-200);
+}
+
+.race-track--violet .race-track-surface {
+  fill: var(--color-accent);
+}

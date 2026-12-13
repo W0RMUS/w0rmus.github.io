@@ -23,13 +23,12 @@ custom properties. No UI kits, no CSS frameworks.
 ```
 src/
   styles/tokens.css     design tokens (palette, spacing, radii, shadows, fonts)
-  styles/global.css     base styles, scroll snap, focus ring, .washed photo filter
+  styles/global.css     base styles, focus ring, .washed photo filter
   content/              all copy and lists (profile, skills, projects, career, athletics)
   components/<Name>/    reusable pieces: Button, Tag, Section, Nav, SkillCard,
-                        ProjectCard, RoleCard, PowerMarketAnimation,
+                        ProjectCard, RoleCard, PowerMarketAnimation, RaceTrack,
                         Milestone (+ Timeline), ContactForm, Icon, Footer
-  hooks/                useSectionSnap (section snapping), useInView (pause
-                        decorative animations while off screen)
+  hooks/                useSectionSnap (section snapping, see below)
   sections/             one file per page section, wiring content to components
   App.tsx               page order
 public/                 files served as-is (og-image.jpg, favicon, CV PDF)

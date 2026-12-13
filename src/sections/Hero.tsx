@@ -1,25 +1,19 @@
 import { Button } from '../components/Button/Button';
 import { Icon } from '../components/Icon/Icon';
+import { RaceTrack } from '../components/RaceTrack/RaceTrack';
 import { Tag } from '../components/Tag/Tag';
-import { useInView } from '../hooks/useInView';
 import { links, profile } from '../content/profile';
 import portrait from '../assets/images/portrait-680.webp';
 import portraitSmall from '../assets/images/portrait-340.webp';
 import './Hero.css';
 
 export function Hero() {
-  // Decorative animations pause while the hero is scrolled out of view
-  const [ref, inView] = useInView<HTMLElement>();
   const lastLine = profile.headline.length - 1;
 
   return (
-    <section
-      ref={ref}
-      className={`hero${inView ? '' : ' hero--paused'}`}
-      aria-labelledby="hero-heading"
-    >
-      <div className="hero-blob" aria-hidden="true" />
-      <div className="hero-orb" aria-hidden="true" />
+    <section className="hero" aria-labelledby="hero-heading">
+      <RaceTrack tone="lilac" className="hero-track hero-track--main" />
+      <RaceTrack tone="indigo" className="hero-track hero-track--side" />
       <div className="hero-text">
         <div className="hero-tags">
           {profile.tags.map((tag, i) => (
@@ -55,25 +49,16 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-portrait">
-        <div className="hero-portrait-frame">
-          <div className="hero-portrait-blob" aria-hidden="true" />
-          {/* A running track around the photo with a runner doing laps */}
-          <div className="hero-track" aria-hidden="true">
-            <span className="hero-runner" />
-          </div>
-          <div className="hero-portrait-photo washed">
-            <img
-              src={portrait}
-              srcSet={`${portraitSmall} 340w, ${portrait} 680w`}
-              sizes="(max-width: 719px) 140px, 440px"
-              width="340"
-              height="340"
-              alt={profile.portraitAlt}
-            />
-          </div>
-          <div className="hero-code" aria-hidden="true">
-            <Icon name="code" size={20} strokeWidth={2.5} />
-          </div>
+        <RaceTrack tone="violet" className="hero-track hero-track--portrait" />
+        <div className="hero-portrait-photo washed">
+          <img
+            src={portrait}
+            srcSet={`${portraitSmall} 340w, ${portrait} 680w`}
+            sizes="(max-width: 719px) 140px, 440px"
+            width="340"
+            height="340"
+            alt={profile.portraitAlt}
+          />
         </div>
         <div className="hero-location">{profile.location}</div>
       </div>
