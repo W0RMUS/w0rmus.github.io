@@ -21,6 +21,12 @@ const paths = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  code: (
+    <>
+      <path d="m16 18 6-6-6-6" />
+      <path d="m8 6-6 6 6 6" />
+    </>
+  ),
   screens: (
     <>
       <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />

@@ -28,6 +28,8 @@ src/
   components/<Name>/    reusable pieces: Button, Tag, Section, Nav, SkillCard,
                         ProjectCard, RoleCard, PowerMarketAnimation,
                         Milestone (+ Timeline), ContactForm, Icon, Footer
+  hooks/                useSectionSnap (section snapping), useInView (pause
+                        decorative animations while off screen)
   sections/             one file per page section, wiring content to components
   App.tsx               page order
 public/                 files served as-is (og-image.jpg, favicon, CV PDF)

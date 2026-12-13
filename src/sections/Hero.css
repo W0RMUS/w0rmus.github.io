@@ -18,7 +18,10 @@
   border-radius: 50%;
   background: var(--color-accent-300);
   z-index: -1;
-  animation: hero-drift 26s ease-in-out infinite;
+  animation:
+    hero-drift-a 23s ease-in-out infinite alternate,
+    hero-grow 17s ease-in-out infinite alternate;
+  will-change: translate, scale;
 }
 
 /* Soft indigo circle drifting in from the left edge, behind the text */
@@ -31,7 +34,10 @@
   border-radius: 50%;
   background: var(--color-accent-2-100);
   z-index: -1;
-  animation: hero-float 19s ease-in-out -6s infinite;
+  animation:
+    hero-drift-b 19s ease-in-out -7s infinite alternate,
+    hero-grow 13s ease-in-out -4s infinite alternate;
+  will-change: translate, scale;
 }
 
 .hero-text {
@@ -57,8 +63,21 @@
   letter-spacing: -0.01em;
 }
 
-.hero-title span {
+.hero-title > span {
   display: block;
+}
+
+/* Editor-style text cursor after the headline */
+.hero-caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.8em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  border-radius: 2px;
+  background: var(--color-accent);
+  animation: hero-blink 1.1s linear infinite;
+  will-change: opacity;
 }
 
 .hero-intro {
@@ -82,6 +101,12 @@
   aspect-ratio: 1;
 }
 
+/* Holds the photo and its decorations; sized by .hero-portrait */
+.hero-portrait-frame {
+  position: absolute;
+  inset: 0;
+}
+
 .hero-portrait-blob {
   position: absolute;
   left: -6%;
@@ -90,19 +115,47 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-accent);
-  animation: hero-breathe 9s ease-in-out infinite;
+  animation: hero-breathe 4.5s ease-in-out infinite alternate;
+  will-change: scale;
 }
 
-/* Small indigo dot orbiting the top of the portrait */
-.hero-portrait-dot {
+/* Running track: a thin ring around the photo, turning one lap at a time */
+.hero-track {
+  --runner: 0.875rem;
   position: absolute;
-  left: 4%;
-  top: 2%;
-  width: 9%;
-  aspect-ratio: 1;
+  inset: -6%;
+  border: 2px solid var(--color-accent-300);
   border-radius: 50%;
-  background: var(--color-accent-2-400);
-  animation: hero-float 13s ease-in-out -3s infinite;
+  animation: hero-lap 12s linear infinite;
+  will-change: rotate;
+}
+
+.hero-runner {
+  position: absolute;
+  top: calc(var(--runner) / -2 - 1px);
+  left: calc(50% - var(--runner) / 2);
+  width: var(--runner);
+  height: var(--runner);
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 0 0 4px var(--color-bg);
+}
+
+/* Code badge bobbing at the top of the portrait */
+.hero-code {
+  position: absolute;
+  left: 2%;
+  top: 3%;
+  width: clamp(2.75rem, 13%, 3.5rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  color: var(--color-neutral-100);
+  box-shadow: var(--shadow-md);
+  animation: hero-bob 3.2s ease-in-out infinite alternate;
+  will-change: translate;
 }
 
 .hero-portrait-photo {
@@ -143,47 +196,75 @@
 }
 
 /*
- * Hero circles. Only transform is animated, so the browser runs these on the
- * GPU compositor without repainting the page. Slow and small on purpose.
+ * Hero animations. Only translate, scale, rotate and opacity are animated, so
+ * the GPU compositor runs them without repainting the page. Each moves back
+ * and forth (alternate) between two states with ease-in-out, so nothing
+ * stops abruptly; position and size use different durations so the circles
+ * never fall into an obvious loop. will-change keeps each circle on its own
+ * layer instead of re-rasterizing it while it scales.
  */
-@keyframes hero-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-36px, 28px) scale(1.08);
+@keyframes hero-drift-a {
+  to {
+    translate: -40px 32px;
   }
 }
 
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
+@keyframes hero-drift-b {
+  to {
+    translate: 30px -26px;
   }
-  33% {
-    transform: translate(22px, -18px) scale(1.06);
-  }
-  66% {
-    transform: translate(-14px, 14px) scale(0.95);
+}
+
+@keyframes hero-grow {
+  to {
+    scale: 1.08;
   }
 }
 
 @keyframes hero-breathe {
+  to {
+    scale: 1.14;
+  }
+}
+
+@keyframes hero-bob {
+  to {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes hero-lap {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes hero-blink {
   0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  95% {
+    opacity: 0;
+  }
   100% {
-    transform: scale(1);
+    opacity: 1;
   }
-  50% {
-    transform: scale(1.14);
-  }
+}
+
+/* Nothing runs while the hero is scrolled out of view (see Hero.tsx) */
+.hero--paused * {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-blob,
   .hero-orb,
+  .hero-caret,
   .hero-portrait-blob,
-  .hero-portrait-dot {
+  .hero-track,
+  .hero-code {
     animation: none;
   }
 }
@@ -207,7 +288,7 @@
   }
 
   .hero-orb,
-  .hero-portrait-dot {
+  .hero-code {
     display: none;
   }
 
@@ -221,19 +302,16 @@
     gap: 20px;
   }
 
-  .hero-portrait-photo {
+  .hero-portrait-frame {
     position: relative;
     inset: auto;
     flex: none;
     width: clamp(104px, 32vw, 140px);
-    height: auto;
     aspect-ratio: 1;
   }
 
-  .hero-portrait-blob {
-    left: -6px;
-    bottom: -6px;
-    width: clamp(46px, 14vw, 62px);
+  .hero-track {
+    --runner: 0.625rem;
   }
 
   .hero-location {
