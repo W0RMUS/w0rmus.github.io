@@ -54,10 +54,26 @@ it; if a change needs a new color or size, add a token to `tokens.css`.
 
 ## Layout behaviour
 
-- One-pager with `scroll-snap-type: y proximity`. Each section is at least one
-  screen tall (`Section`). Skills snaps to center, Projects and Career are
-  top-aligned (`align="top"`), the footer snaps to the end.
-- Sticky nav height is `--nav-height` (64px); anchors offset by it.
+- One-pager. Each section is at least one screen tall (`Section`). Projects
+  and Career are top-aligned (`align="top"`).
+- Snapping is done by `src/hooks/useSectionSnap.ts`, not CSS scroll snap
+  (CSS snaps to the nearest point, which pulls small wheel/trackpad moves back
+  and feels laggy). A wheel/trackpad move that crosses a section edge becomes
+  one eased animation (own `requestAnimationFrame` loop, tune `duration` and
+  `EASE` in the hook) to the next section in that direction; one gesture
+  moves one section. Sections taller than the screen scroll natively.
+  Athletics opts out (`<Section snap={false}>`): while any of it is on
+  screen, scrolling into, through and out of the timeline is plain scrolling.
+  Keyboard and scrollbar scrolls snap once they end. Only on
+  mouse/trackpad screens ≥ 768×600 without reduced motion; touch scrolls
+  natively.
+- Type scales with the viewport: all font sizes and `--space-*` are in rem,
+  and the root size (`--root-font-size`) grows from 16px to 19px on wide
+  screens. Use rem for new font sizes. Page max width is 1440px.
+- Sticky nav height is `--nav-height` (64px, set on the nav itself); anchors
+  and snaps offset by it via `scroll-padding-top`.
+- Below 720px the nav shows only brand and Contact, and the hero puts a small
+  portrait and the location in a row above the text.
 
 ## Run, check, deploy
 

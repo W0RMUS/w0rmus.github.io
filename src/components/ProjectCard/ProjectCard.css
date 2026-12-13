@@ -19,13 +19,13 @@
 
 .project-card-title {
   margin: 0;
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
 .project-card-body {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-text) 78%, transparent);
 }

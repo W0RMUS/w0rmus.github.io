@@ -55,13 +55,13 @@
   --font-heading: var(--font-body);
   --font-heading-weight: 400;
 
-  /* Spacing: 1.10x density on a 4px base */
-  --space-1: 4.4px;
-  --space-2: 8.8px;
-  --space-3: 13.2px;
-  --space-4: 17.6px;
-  --space-6: 26.4px;
-  --space-8: 35.2px;
+  /* Spacing: 1.10x density on a 4px base, in rem so it grows with the type */
+  --space-1: 0.275rem;
+  --space-2: 0.55rem;
+  --space-3: 0.825rem;
+  --space-4: 1.1rem;
+  --space-6: 1.65rem;
+  --space-8: 2.2rem;
 
   /* Radii */
   --radius-sm: 8px;
@@ -73,9 +73,14 @@
   --shadow-md: 0 3px 10px color-mix(in srgb, #26262b 16%, transparent);
   --shadow-lg: 0 12px 32px color-mix(in srgb, #26262b 22%, transparent);
 
+  /* Type scale: 16px on phones and tablets, growing to 19px on wide
+     screens so laptops don't get a small, narrow column. All font sizes
+     are in rem and follow this. */
+  --root-font-size: clamp(100%, 0.73rem + 0.43vw, 118.75%);
+
   /* Layout */
   --nav-height: 64px;
-  --page-max-width: 1200px;
-  --page-gutter: clamp(20px, 5vw, 72px);
+  --page-max-width: 1440px;
+  --page-gutter: clamp(20px, 5vw, 80px);
   --section-padding: clamp(40px, 6vw, 72px);
 }

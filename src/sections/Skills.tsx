@@ -5,7 +5,7 @@ import './Skills.css';
 
 export function Skills() {
   return (
-    <Section id="skills" heading={skillsHeading} snap="center">
+    <Section id="skills" heading={skillsHeading}>
       <div className="skills-grid">
         {skillGroups.map((group) => (
           <SkillCard key={group.name} {...group} />

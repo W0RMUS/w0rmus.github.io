@@ -9,7 +9,7 @@ import './Athletics.css';
 
 export function Athletics() {
   return (
-    <Section id="athletics" labelledBy="athletics-heading">
+    <Section id="athletics" labelledBy="athletics-heading" snap={false}>
       <div className="athletics">
         <div className="athletics-intro">
           <h2 id="athletics-heading">{athleticsHeading}</h2>
