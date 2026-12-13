@@ -1,3 +1,4 @@
+import type { IconName } from '../components/Icon/Icon';
 import type { SkillCardTone } from '../components/SkillCard/SkillCard';
 
 export interface SkillGroup {
@@ -6,6 +7,8 @@ export interface SkillGroup {
   blurb: string;
   items: string[];
   tone: SkillCardTone;
+  /** Icon shown next to the name, from components/Icon. */
+  icon: IconName;
 }
 
 export const skillsHeading = 'What I work with.';
@@ -16,14 +19,16 @@ export const skillGroups: SkillGroup[] = [
     label: 'Daily',
     blurb: 'Typed, accessible interfaces that work on any screen.',
     items: ['TypeScript', 'React', 'Responsive UI', 'Accessibility'],
-    tone: 'violet'
+    tone: 'violet',
+    icon: 'screens'
   },
   {
     name: 'Backend',
     label: 'Daily',
     blurb: 'JVM services and APIs built to be reliable under real-world load.',
-    items: ['Kotlin', 'Java', 'REST APIs', 'SQL'],
-    tone: 'indigo'
+    items: ['Kotlin', 'Java', 'Python', 'REST APIs', 'SQL'],
+    tone: 'indigo',
+    icon: 'server'
   },
   {
     name: 'AI & agents',
@@ -31,6 +36,7 @@ export const skillGroups: SkillGroup[] = [
     blurb:
       'Following agentic workflows and best practices closely, and using AI tools to work faster without cutting corners.',
     items: ['Agentic workflows', 'Coding agents', 'MCP', 'Evals', 'Python'],
-    tone: 'light'
+    tone: 'light',
+    icon: 'sparkles'
   }
 ];

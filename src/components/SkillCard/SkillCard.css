@@ -37,11 +37,33 @@
 .skill-card-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
 }
 
+/* Round badge with the theme icon; tilts a little when the card lifts */
+.skill-card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: transform 0.25s ease;
+}
+
+.skill-card--light .skill-card-icon {
+  background: var(--color-accent-100);
+  color: var(--color-accent);
+}
+
+.skill-card:hover .skill-card-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
 .skill-card-title {
+  flex: 1;
   margin: 0;
   font-size: 1.375rem;
 }
@@ -82,11 +104,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .skill-card,
+  .skill-card-icon,
   .skill-chip {
     transition: none;
   }
 
   .skill-card:hover,
+  .skill-card:hover .skill-card-icon,
   .skill-card:hover .skill-chip,
   .skill-chip:hover {
     transform: none;
